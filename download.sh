@@ -25,6 +25,8 @@ if [[ $# -lt 3 ]]; then
   usage
 fi
 
+HELM_BIN="./bin/helm.exe"
+
 REPO_NAME="$1"
 REPO_URL="$2"
 CHART_NAME="$3"
@@ -38,15 +40,15 @@ mkdir -p "$OUTPUT_DIR"
 # Add repo
 # =========================
 echo "==> Adding Helm repo: $REPO_NAME"
-helm repo add "$REPO_NAME" "$REPO_URL" 2>/dev/null || true
+${HELM_BIN} repo add "$REPO_NAME" "$REPO_URL" 2>/dev/null || true
 
 echo "==> Updating Helm repos"
-helm repo update
+${HELM_BIN} repo update
 
 # =========================
 # Build pull command
 # =========================
-PULL_CMD=("helm" "pull" "$REPO_NAME/$CHART_NAME" "--destination" "$OUTPUT_DIR")
+PULL_CMD=("${HELM_BIN}" "pull" "$REPO_NAME/$CHART_NAME" "--destination" "$OUTPUT_DIR")
 
 if [[ -n "$CHART_VERSION" ]]; then
   PULL_CMD+=("--version" "$CHART_VERSION")
